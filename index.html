@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นำเสนอโครงการ: ระบบจัดการพนักงาน PHP (PHP EMS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Corporate Blue & Slate -->
+    <!-- Application Structure Plan: ออกแบบเป็นหน้าเว็บแบบเลื่อนลง (Landing Page) สำหรับการนำเสนอโดยเฉพาะ แบ่งเนื้อหาเป็น 3 ส่วนหลักที่ชัดเจน: 1. ปัจจุบันระบบทำอะไรได้บ้าง (Current Features), 2. ขั้นตอนการใช้งาน (How it works), 3. สิ่งที่จะเพิ่มเติมในอนาคต (Roadmap) โครงสร้างนี้เหมาะสำหรับการนำเสนอให้ลูกค้า เพราะเรียบง่าย ตรงไปตรงมา และเน้นประโยชน์ทางธุรกิจมากกว่ารายละเอียดทางเทคนิค -->
+    <!-- Visualization & Content Choices: เลือกใช้การ์ด (Cards) พร้อมไอคอนที่สื่อความหมาย เพื่อนำเสนอคุณสมบัติต่างๆ ให้เข้าใจง่ายและน่าสนใจ ใช้แผนภาพขั้นตอน (Step Diagram) ที่สร้างจาก HTML/CSS เพื่ออธิบายขั้นตอนการทำงานให้เห็นภาพชัดเจน และใช้รายการ (Lists) เพื่อนำเสนอแผนการพัฒนาในอนาคต การออกแบบเน้นความสะอาดตา เป็นมืออาชีพ เพื่อสร้างความน่าเชื่อถือ -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f9fafb; /* Lighter gray background */
+        }
+        .section-title {
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .feature-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem; /* Increased margin */
+            position: relative;
+        }
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 50px;
+            height: calc(100% - 30px);
+            width: 2px;
+            background-color: #d1d5db;
+        }
+        .step-number {
+            background-color: #3b82f6;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 1.5rem;
+            z-index: 10;
+            border: 4px solid #f9fafb;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-center py-24 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">ระบบจัดการพนักงาน (PHP EMS)</h1>
+        <p class="text-lg md:text-xl max-w-3xl mx-auto opacity-90">โซลูชันที่ครอบคลุมสำหรับบริหารจัดการบุคลากรอย่างมีประสิทธิภาพ ปลอดภัย และใช้งานง่าย</p>
+    </header>
+
+    <main class="container mx-auto px-6 py-20">
+
+        <!-- Section 1: Current Features -->
+        <section id="current-features" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title">ระบบของเราทำอะไรได้บ้าง</h2>
+            <p class="text-center text-gray-500 max-w-2xl mx-auto mb-16">เราได้พัฒนาระบบให้มีฟังก์ชันที่จำเป็นต่อการบริหารงานบุคคลอย่างครบครัน ช่วยลดขั้นตอนที่ยุ่งยากและเพิ่มความแม่นยำในการทำงาน</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="text-5xl mb-4">👥</div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">การจัดการข้อมูลพนักงาน</h3>
+                    <p>จัดเก็บและบริหารจัดการข้อมูลพนักงานทั้งหมดไว้ในที่เดียว ง่ายต่อการค้นหาและอัปเดต</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-5xl mb-4">⏱️</div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">การลงเวลาทำงาน</h3>
+                    <p>ระบบบันทึกเวลาเข้า-ออกงานที่แม่นยำ พร้อมคำนวณชั่วโมงทำงานอัตโนมัติ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-5xl mb-4">📅</div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">การจัดการการลา</h3>
+                    <p>พนักงานยื่นใบลาผ่านระบบได้สะดวก พร้อมระบบอนุมัติสำหรับหัวหน้างานและฝ่ายบุคคล</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-5xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">ความปลอดภัยของข้อมูล</h3>
+                    <p>ปกป้องข้อมูลด้วยมาตรฐานความปลอดภัยสมัยใหม่ มั่นใจได้ว่าข้อมูลสำคัญจะไม่รั่วไหล</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-5xl mb-4">🖥️</div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">แดชบอร์ดผู้ดูแล</h3>
+                    <p>ภาพรวมสถานะพนักงานและการลาทั้งหมด ช่วยให้ผู้บริหารตัดสินใจได้รวดเร็วและแม่นยำ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-5xl mb-4">👤</div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">จัดการโปรไฟล์ส่วนตัว</h3>
+                    <p>พนักงานสามารถแก้ไขข้อมูลส่วนตัวและเปลี่ยนรหัสผ่านได้ด้วยตนเองอย่างปลอดภัย</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: How it works -->
+        <section id="how-it-works" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title">ใช้งานง่ายแค่ไหน</h2>
+            <p class="text-center text-gray-500 max-w-2xl mx-auto mb-16">เราออกแบบระบบโดยคำนึงถึงผู้ใช้งานเป็นหลัก ทำให้ทุกขั้นตอนไม่ซับซ้อน สามารถเริ่มต้นใช้งานได้ทันที</p>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">พนักงานเข้าสู่ระบบ</h3>
+                        <p>ใช้ Username และ Password ส่วนตัวเพื่อเข้าถึงหน้าแดชบอร์ดของตนเอง</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">ลงเวลา หรือ ยื่นใบลา</h3>
+                        <p>สามารถบันทึกเวลาเข้า-ออกงาน หรือส่งคำขอลางานผ่านแบบฟอร์มง่ายๆ ในไม่กี่คลิก</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">ผู้ดูแลตรวจสอบและอนุมัติ</h3>
+                        <p>หัวหน้างานหรือฝ่ายบุคคลจะได้รับการแจ้งเตือน และสามารถเข้ามาตรวจสอบและอนุมัติคำขอได้ทันที</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">ดูรายงานสรุป</h3>
+                        <p>ระบบจะรวบรวมข้อมูลทั้งหมดและแสดงผลเป็นรายงานสรุปที่เข้าใจง่าย ทั้งสำหรับพนักงานและผู้บริหาร</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Future Roadmap -->
+        <section id="roadmap">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title">ก้าวต่อไปของเรา</h2>
+            <p class="text-center text-gray-500 max-w-2xl mx-auto mb-16">เรามุ่งมั่นที่จะพัฒนาระบบอย่างต่อเนื่อง เพื่อให้เป็นเครื่องมือที่ทรงประสิทธิภาพยิ่งขึ้นสำหรับองค์กรของคุณ</p>
+            
+            <div class="bg-white max-w-3xl mx-auto p-8 md:p-10 rounded-lg shadow-lg border border-gray-200">
+                <h3 class="text-2xl font-semibold mb-8 text-gray-800">คุณสมบัติที่จะเพิ่มเติมในอนาคต (Coming Soon)</h3>
+                <ul class="space-y-6">
+                    <li class="flex items-start">
+                        <span class="text-green-500 text-2xl mr-4 mt-1">✔</span>
+                        <div>
+                            <h4 class="font-semibold">การแจ้งเตือนผ่าน LINE (LINE Notifications)</h4>
+                            <p class="text-gray-500">รับการแจ้งเตือนอัตโนมัติเมื่อมีการลงเวลา, การอนุมัติลา, หรือประกาศสำคัญต่างๆ ผ่าน LINE โดยตรง</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 text-2xl mr-4 mt-1">🚀</span>
+                        <div>
+                            <h4 class="font-semibold">ระบบประเมินผลงาน (Performance Review)</h4>
+                            <p class="text-gray-500">เครื่องมือช่วยในการตั้งเป้าหมายและประเมินผลการทำงานของพนักงานอย่างเป็นระบบ</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 text-2xl mr-4 mt-1">📊</span>
+                        <div>
+                            <h4 class="font-semibold">การออกรายงานขั้นสูง (Advanced Reporting)</h4>
+                            <p class="text-gray-500">สร้างและปรับแต่งรายงานเชิงลึกได้ตามต้องการ เพื่อการวิเคราะห์ข้อมูลบุคลากรที่มีประสิทธิภาพ</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 text-2xl mr-4 mt-1">🔗</span>
+                        <div>
+                            <h4 class="font-semibold">การเชื่อมต่อกับระบบบัญชีเงินเดือน (Payroll Integration)</h4>
+                            <p class="text-gray-500">ส่งข้อมูลชั่วโมงทำงานและข้อมูลการลาไปยังระบบบัญชีเงินเดือนได้โดยตรง ลดความผิดพลาด</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-8 mt-20">
+        <p>&copy; 2025 Your Company Name. All Rights Reserved.</p>
+        <p class="text-gray-400 text-sm mt-2">PHP Employee Management System</p>
+    </footer>
+
+</body>
+</html>
+
